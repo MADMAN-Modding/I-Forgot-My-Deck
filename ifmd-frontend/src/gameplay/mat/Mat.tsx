@@ -35,6 +35,9 @@ type CounterEditorMode = "plusOne" | "generic";
 type DropZone = "hand" | "graveyard" | "exile" | "command-zone" | "library";
 type ZoneSource = "command-zone" | "graveyard" | "exile" | "library-top";
 
+const BATTLEFIELD_CARD_WIDTH = 80;
+const BATTLEFIELD_CARD_HEIGHT = 112;
+
 interface ZoneDragState {
     zone: ZoneSource;
     index: number;
@@ -1261,7 +1264,11 @@ export function Mat() {
     const overBattlefield =
         x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom;
     if (overBattlefield) {
-        playCardAt(drag.cardIndex, x - rect.left, y - rect.top);
+        playCardAt(
+            drag.cardIndex,
+            x - rect.left - BATTLEFIELD_CARD_WIDTH / 2,
+            y - rect.top - BATTLEFIELD_CARD_HEIGHT / 2
+        );
     }
     // If dropped outside the battlefield, the card simply stays in hand.
 }
@@ -1339,8 +1346,8 @@ export function Mat() {
         if (typeof x === "number" && typeof y === "number" && bfEl) {
             const rect = bfEl.getBoundingClientRect();
             droppedOnBattlefield = x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom;
-            bfX = Math.max(0, Math.min(rect.width - 40, x - rect.left - 20));
-            bfY = Math.max(0, Math.min(rect.height - 40, y - rect.top - 20));
+            bfX = Math.max(0, Math.min(rect.width - BATTLEFIELD_CARD_WIDTH, x - rect.left - BATTLEFIELD_CARD_WIDTH / 2));
+            bfY = Math.max(0, Math.min(rect.height - BATTLEFIELD_CARD_HEIGHT, y - rect.top - BATTLEFIELD_CARD_HEIGHT / 2));
         }
 
         if (droppedOnBattlefield) {
